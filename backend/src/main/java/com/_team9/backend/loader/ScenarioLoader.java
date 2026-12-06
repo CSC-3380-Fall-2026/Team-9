@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 import java.util.Optional;
 import java.io.InputStream;
 import java.util.Objects;
-
+//loads the scenarios and keeps yhem up to date with our database.
 @Component
 public class ScenarioLoader implements CommandLineRunner {
 
@@ -41,13 +41,10 @@ public class ScenarioLoader implements CommandLineRunner {
 
                 Scenario scenario
                         = objectMapper.readValue(in, Scenario.class);
-
-                // Connect each choice to its scenario
                 for (Choice choice : scenario.getChoices()) {
                     choice.setScenario(scenario);
                 }
 
-                // Check whether this scenario already exists
                 Optional<Scenario> existingOpt = scenarioRepository.findAll()
                         .stream()
                         .filter(existing
@@ -59,8 +56,6 @@ public class ScenarioLoader implements CommandLineRunner {
                         .findFirst();
 
                 if (existingOpt.isPresent()) {
-                    // Update the existing scenario in place so edits to the JSON
-                    // actually take effect, instead of being silently skipped.
                     Scenario existing = existingOpt.get();
                     existing.setType(scenario.getType());
                     existing.setMessage(scenario.getMessage());

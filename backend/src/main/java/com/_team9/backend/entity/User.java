@@ -8,7 +8,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-//Creates a user entity for login and registration
+//Creates a user entity for login and registration and stores the user's email, password hash, and username.
 
 @Entity
 @Table(name = "users")
@@ -18,16 +18,13 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Stores the user's email address
     @Column(nullable = false, unique = true)
     private String email;
 
-    // Stores the hashed password for security purposes
     @JsonIgnore
     @Column(nullable = false)
     private String passwordHash;
 
-    // Stores the user's chosen username/display name
     @Column(nullable = false)
     private String username;
 

@@ -24,14 +24,11 @@ public class SecurityConfig {
 
         http
             .authorizeHttpRequests(auth -> auth
-// Allow the frontend to request a CSRF token.
 .requestMatchers(HttpMethod.GET, "/api/csrf").permitAll()
-                // Allow visitors to view training scenarios.
+
                 .requestMatchers(
                     HttpMethod.GET, "/api/scenarios"
                 ).permitAll()
-
-                // Registration and answer evaluation are public.
                 .requestMatchers(
                     HttpMethod.POST,
                     "/api/users/register",
@@ -41,22 +38,14 @@ public class SecurityConfig {
                 // H2 database console  Pape
                 .requestMatchers("/h2-console/**").permitAll()
 
-                // Personal analytics require authentication.
                 .requestMatchers(
                     "/api/analytics/**"
                 ).authenticated()
-
-                // Other endpoints require authentication by default.
                 .anyRequest().authenticated()
             )
 .formLogin(form -> form
-    // React will submit login credentials to this endpoint.
     .loginProcessingUrl("/api/auth/login")
-
-    // Use the email field to find the registered account.
     .usernameParameter("email")
-
-    // Return success instead of redirecting automatically.
     .successHandler((request, response, authentication) -> {
         response.setStatus(HttpServletResponse.SC_OK);
         response.setContentType("application/json");
@@ -95,12 +84,10 @@ public class SecurityConfig {
                 .ignoringRequestMatchers("/h2-console/**")
             )
 
-            // H2 console renders itself inside a frame.
             .headers(headers -> headers
                 .frameOptions(frame -> frame.sameOrigin())
             )
 
-            // Return 401 when authentication is required.
             .exceptionHandling(ex -> ex
                 .authenticationEntryPoint(
                     (request, response, error) ->

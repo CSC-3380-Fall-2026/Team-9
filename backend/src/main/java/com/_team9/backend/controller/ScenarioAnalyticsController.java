@@ -30,8 +30,6 @@ public class ScenarioAnalyticsController {
         this.analyticsService = analyticsService;
         this.userRepository = userRepository;
     }
-
-    // Get the user from verified authentication, not a browser-supplied ID.
     private Long getCurrentUserId(Principal principal) {
 
         if (principal == null) {
@@ -48,7 +46,6 @@ public class ScenarioAnalyticsController {
         return user.getId();
     }
 
-    // Return the user's overall training statistics.
     @GetMapping("/progress")
     public ScenarioAnalyticsService.ProgressSummary getProgress(
             Principal principal) {
@@ -58,7 +55,6 @@ public class ScenarioAnalyticsController {
         );
     }
 
-    // Return susceptibility percentages by human factor.
     @GetMapping("/human-factors")
     public java.util.List<ScenarioAnalyticsService.HumanFactorSummary>
             getHumanFactors(Principal principal) {

@@ -21,26 +21,21 @@ public class ScenarioAttempt {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // User who completed the scenario.
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    // Scenario that was completed.
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "scenario_id", nullable = false)
     private Scenario scenario;
 
-    // Answer selected by the user.
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "choice_id", nullable = false)
     private Choice choice;
 
-    // Whether the selected response was safe.
     @Column(nullable = false)
     private boolean safe;
 
-    // When the attempt was submitted.
     @Column(name = "submitted_at", nullable = false, updatable = false)
     private Instant submittedAt;
 

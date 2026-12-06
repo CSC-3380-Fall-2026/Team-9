@@ -7,6 +7,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
+/*This is not important beacause for netlitfy to see the crsf token we need to pay for it,
+* right now the only way to get netlify working is to restart the server 
+* netlify stops working after 50s of inactivity and the crsf token is not valid anymore
+*/
 @RestController
 @RequestMapping("/api/users")
 @CrossOrigin(originPatterns = {

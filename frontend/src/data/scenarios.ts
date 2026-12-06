@@ -55,7 +55,6 @@ export const scenarios: Scenario[] = [
   },
 ]
 
-// Finds the scenario that matches the scenario ID in the URL.
 export function getScenarioById(id: string): Scenario | undefined {
   return scenarios.find((scenario) => scenario.id === id)
 }

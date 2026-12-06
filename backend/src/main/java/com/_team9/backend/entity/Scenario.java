@@ -73,7 +73,7 @@ public class Scenario {
     public List<String> getHumanFactors() { return humanFactors; }
     public void setHumanFactors(List<String> humanFactors) { this.humanFactors = humanFactors; }
 
-    // keeps both sides of the relationship in sync when you add a choice
+    // syncs both sides of the relationship when adding a choice to this scenario
     public void addChoice(Choice choice) {
         choices.add(choice);
         choice.setScenario(this);

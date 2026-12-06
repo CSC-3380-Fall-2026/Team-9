@@ -23,11 +23,9 @@ public class Choice {
     @Column(nullable = false)
     private String text;
 
-    // true if this is the safe/correct choice
     @Column(nullable = false)
     private boolean safe;
 
-    // shown back to the player after they pick this choice
     @Column(columnDefinition = "TEXT")
     private String feedback;
     
