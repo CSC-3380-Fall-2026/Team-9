@@ -11,46 +11,42 @@ Quality Assurance Tester: Kauai Cooper
 An interactive website that focuses on both the technical and social factors behind cyber attacks. Users will encounter simulated cyber threats such as phishing emails, suspicious messages, fake log in pages, and impersonation attempts. What sets this apart from other cybersecurity training sites, is the focus on social factors that can influence decisions. After each scenario, users will receive feedback detailing the technical warning signs as well as the human factors used in the attack.
 
 ## Platforms Tested on
-- TBD
+- MacOs
+- Windows 11
 # Important Links
 Kanban Board: https://csc3380-team9.atlassian.net/jira/software/projects/KAN/boards/2?filter=&groupBy=none&atlOrigin=eyJpIjoiZDljMjUxZmI5YjJjNGY4M2I0YWRiNTI4YTQ1N2I5MjAiLCJwIjoiaiJ9              
 Designs: [link]\
 Styles Guide(s): [link]
 
-# How to Run Dev and Test Environment
-
 ## Dependencies
 - Node.js
 - npm
-- React
-- TypeScript
-- Vite
-- Tailwind CSS 
+- Java 25 (JDK)
+- Maven (included in our files)
 ### Downloading Dependencies
-n/a
+n/a - All dependencies should auto-install the first time it runs.
 
-## Commands
-Describe how the commands and process to launch the project on the main branch in such a way that anyone working on the project knows how to check the affects of any code they add.
-
+# How to Run and Test Environment
+The project is running online http://cybersenselsu.netlify.app with Netlify (frontend) and Render (backend and database), however render spins down after 50 sec of inactivity for the free version. So the project has to run locally. 
+For running the project locally:
+- Step 1: Download the repository
+- Step 2: Open command or terminal and cd into Team-9/frontend
+- Step 3: Install npm and run the frontend
 ```sh
-Example terminal command syntax
+install npm 
+npm run dev 
 ```
-
-It is very common in these sections to see code in peculiar boxes to help them stand out. Check the markdown section of the Project Specifications to see how to add more / customize these.
-
-```python
-def code_highlight_example(m: int, m: float, s: str) -> str:
-	return s + str(n*m)
+- Step 4: Open a new window in Command prompt/ Terminal (DO NOT CLOSE ORIGINAL WINDOW)
+- Step 5: cd into Team-9/backend
+- Step 6: Run the backend.
+```sh
+./mvnm spring-boot:run
 ```
+on windows use  "mvnw.cmd spring-boot:run"
+-Step 7: Open your browser and go to  'http://localhost:5173'
 
-```java
-public static void main(String[] args){
-	System.out.println("Hello, World!");
-}
-```
+## H2 Database
+you can browse the at 'http://localhost:8080/h2-console' 
+JDBC URL: 'jdbc:h2:file:./data/cybersense', username 'sa', blank password
 
-```c#
-static void Main(){
-	Console.WriteLine("Hello, World!");
-}
-```
+
