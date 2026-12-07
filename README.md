@@ -33,7 +33,7 @@ For running the project locally:
 - Step 2: Open command or terminal and cd into Team-9/frontend
 - Step 3: Install npm and run the frontend
 ```sh
-install npm 
+npm install
 npm run dev 
 ```
 - Step 4: Open a new window in Command prompt/ Terminal (DO NOT CLOSE ORIGINAL WINDOW)
