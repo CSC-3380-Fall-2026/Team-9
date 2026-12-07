@@ -15,7 +15,7 @@ An interactive website that focuses on both the technical and social factors beh
 - Windows 11
 # Important Links
 Kanban Board: https://csc3380-team9.atlassian.net/jira/software/projects/KAN/boards/2?filter=&groupBy=none&atlOrigin=eyJpIjoiZDljMjUxZmI5YjJjNGY4M2I0YWRiNTI4YTQ1N2I5MjAiLCJwIjoiaiJ9              
-Designs: [link]\
+Designs:(https://www.figma.com/design/8RIFweSApHNXGXOVTV3foG/Cyber?node-id=15-263&t=cGKl1aNjq2jeBx8O-1)\
 Styles Guide(s): [link]
 
 ## Dependencies
