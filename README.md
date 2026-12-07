@@ -43,7 +43,7 @@ npm run dev
 ./mvnm spring-boot:run
 ```
 on windows use  "mvnw.cmd spring-boot:run"
--Step 7: Open your browser and go to  'http://localhost:5173'
+- Step 7: Open your browser and go to  'http://localhost:5173'
 
 ## H2 Database
 you can browse the at 'http://localhost:8080/h2-console' 
