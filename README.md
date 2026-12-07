@@ -42,11 +42,11 @@ npm run dev
 ```sh
 ./mvnm spring-boot:run
 ```
+on windows use  "mvnw.cmd spring-boot:run"
 > **Note:** This project requires **Java 25** specifically (not Java 8 or another older version). If running "./mvnw spring-boot:run" (or "mvnw.cmd") fails with a "JAVA_HOME" error, make sure:
 > - You have a JDK 25 installed (e.g. [Eclipse Temurin](https://adoptium.net)), not just a JRE.
 > - Your "JAVA_HOME" environment variable points directly at that JDK's install folder.
 > - You opened a new terminal window after installing/changing it, environment variable changes don't apply to terminals already open.
-on windows use  "mvnw.cmd spring-boot:run"
 - Step 7: Open your browser and go to  'http://localhost:5173'
 
 ## H2 Database
