@@ -3,8 +3,6 @@
  * does the navigations between pages with the react router.
  * 
  *
- * Pape, 2024-06-05
- * added import for CreateAccount page and route for it
  * 
  */
 import AccountSettings from "./pages/AccountSettings";
