@@ -1,34 +1,8 @@
 /*
-UPDATES ARE CONSTANT AND I ADD TO THIS
+UPDATES ARE CONSTANT AND I ADD TO THIS UwU
   CyberSense Landing / Login Page
 
-  Okay so umm this page is based on the CyberSense interface designed in we did in Figma.
-  Figma Make was used to generate an initial React implementation of
-  the design(although with a few modifications cuz figma played but we still need to go in and add clikable
-  tabs and i also think we should update some of the info i changed the about us in this section but honetly those can be separate tasks)
-  , which was then integrated into the team's existing
-  React + TypeScript + Vite frontend.
-  oh i also installed tailwind(it was some bs sooo umm yeah) 
-  so yall might need to as well it was the only way to intergrate it properly
-  
 
-  Right now this page currently includes: 
-  CyberSense navigation/header
-  Login form
-  About CyberSense section
-  Platform area cards(cant click on these need to add code for this)
-  Responsive layout
-  Figma-designed background and SVG assets
-
-  The login form is currently frontend-only.so its absolutely useless lol but thats fine for now.
-  Backend authentication and database functionality will be added later.
-  teehee.
-
-  okay so im adding navigation as well now cuz... we need it so ive modified the code again
-  right now this should allow navigation between landing and dashboard page but this is temporary ofc 
-  before actual backend is made.
-  Okat teaaaa it works right now just have to press login obvi tho once backen 
-  is added user will actuall have to type in passwords.
 */
 import { useState, type FormEvent } from "react";
 import { login } from "../services/authService";
@@ -36,7 +10,7 @@ import { useNavigate } from "react-router-dom";
 
 const assetPathPrefix = "/assets";
 
-// This the main area of CyberSense platform that is shown on the landing page.
+// This the main area of the landing page part UwU.
 
 const platformAreas = [
   {
@@ -163,7 +137,7 @@ export default function LandingLogin() {
         <div className="flex w-full items-start gap-6 max-lg:flex-col">
           <div className="w-[420px] shrink-0 max-lg:w-full">
             <form
-              //after login is submitted sends user to dashboard teehee.
+              //after login is submitted it sends user to dashboard teehee UwU .
               className="flex w-full flex-col items-start gap-4 rounded-[3px] border border-white/90 bg-[rgba(7,26,44,0.75)] p-6 shadow-[0_0_5px_var(--cyber-accent)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_3px_var(--cyber-accent),0_0_45px_var(--cyber-accent)]"
               onSubmit={handleLogin}
             >
@@ -264,31 +238,31 @@ export default function LandingLogin() {
                 signs, identifies the human and technical cues involved, and
                 helps users track patterns in their performance over time.
               </p>
-            </article>
+              </article>
 
-            <section className="flex w-full flex-col gap-3">
-              <h2 className="font-['Inter:Bold'] text-2xl leading-normal font-bold text-[#00ffc8]">
-                Platform areas
-              </h2>
-              <div className="grid w-full grid-cols-2 gap-3 xl:grid-cols-4">
-                {platformAreas.map((area) => (
-                  <article
-                    className="flex h-[132px] min-w-0 flex-col items-start gap-3 rounded-[3px] border border-white/80 bg-[rgba(7,26,44,0.75)] p-4 shadow-[0_0_5px_var(--cyber-accent)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_3px_var(--cyber-accent),0_0_45px_var(--cyber-accent)]"
-                    key={area.name}
-                  >
-                    <div className="flex size-8 shrink-0 items-center justify-center rounded-[3px] border border-white bg-[rgba(7,26,44,0.75)]">
-                      <img alt="" src={area.icon} />
-                    </div>
-                    <h3 className="text-base font-bold cyber-section-title">
-                      {area.name}
-                    </h3>
-                  </article>
-                ))}
-              </div>
-            </section>
-          </div>
+          <section className="flex w-full flex-col gap-3">
+            <h2 className="font-['Inter:Bold'] text-2xl leading-normal font-bold text-[#00ffc8]">
+              Platform areas
+            </h2>
+            <div className="grid w-full grid-cols-2 gap-3 xl:grid-cols-4">
+              {platformAreas.map((area) => (
+                <article
+                  className="flex h-[132px] min-w-0 flex-col items-start gap-3 rounded-[3px] border border-white/80 bg-[rgba(7,26,44,0.75)] p-4 shadow-[0_0_5px_var(--cyber-accent)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_3px_var(--cyber-accent),0_0_45px_var(--cyber-accent)]"
+                  key={area.name}
+                >
+                  <div className="flex size-8 shrink-0 items-center justify-center rounded-[3px] border border-white bg-[rgba(7,26,44,0.75)]">
+                    <img alt="" src={area.icon} />
+                  </div>
+                  <h3 className="text-base font-bold cyber-section-title">
+                    {area.name}
+                  </h3>
+                </article>
+              ))}
+            </div>
+          </section>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
+  </main>
   );
-}
+  }

@@ -1,7 +1,6 @@
 import type { Scenario } from '../types/scenario'
 
 // Local scenario library.
-// More scenarios can be added to this array later.
 export const scenarios: Scenario[] = [
   {
     id: 'account-that-couldnt-wait',
@@ -17,7 +16,7 @@ export const scenarios: Scenario[] = [
       subject: 'Urgent: Vendor account update required',
 
       body: [
-        'Teehee yall this part will change i just havent figured out how yet',
+        'Hello, Our records indicate that your vendor account information requires immediate verification. To prevent delays in upcoming payments, please confirm your account details within 24 hours using the link provided below. Failure to complete this verification may result in a temporary suspension of your vendor account.Thank you,Finance Support Team',
         
       ],
 

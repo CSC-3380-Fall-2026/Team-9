@@ -1,15 +1,3 @@
-/*
-  CyberSense Dashboard
-
-  Integrates the CyberSense Dashboard design from Figma.
-   Displays empty/default progress states until real user data is available.
-  Uses React Router for navigation between frontend pages.
-   Training links currently open the test scenario while the Scenario Library
-    and backend functionality are still being developed.
-    its really bad rn tbh cuz we need back end connection everything
-    is temporary for now but you can go between the the landing and dashb oard by pressing
-    login
-*/
 
 import { logout } from "../services/authService";
 import { useEffect, useState } from "react";

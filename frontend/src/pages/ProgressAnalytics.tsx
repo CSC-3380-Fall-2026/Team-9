@@ -142,193 +142,193 @@ export default function ProgressAnalytics() {
   <span aria-hidden="true">←</span>
   Back to Scenario Library
 </Link>
+    </div>
+ </section>
+
+   {loading && (
+    <section className={panel}>
+      Loading your analytics...
+    </section>
+  )}
+
+  {error && (
+    <section className={panel} role="alert">
+      <h2 className="text-xl font-bold text-[var(--cyber-accent)]">
+        Analytics unavailable
+      </h2>
+      <p className="mt-2 text-sm">{error}</p>
+      <p className="mt-2 text-sm">
+        Account authentication is still being integrated.
+        We won't display made-up results.
+      </p>
+    </section>
+  )}
+
+{!loading && (
+    <div className="grid gap-5 lg:grid-cols-3">
+      <div className="space-y-5 lg:col-span-2">
+        <section className={panel}>
+      <h2 className="text-xl font-bold cyber-section-title">
+            Overall Progress Summary
+          </h2>
+                  <p
+            className="mt-1 text-base"
+            style={{
+              color: "#ffffff",
+              fontFamily: '"Exo 2", sans-serif',
+              fontWeight: 500,
+              fontSize: "15px",
+              lineHeight: 1.6,
+              letterSpacing: "0.01em",
+            }}
+          >
+            Your recorded training performance.
+          </p>
+
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
+            {[
+              {
+                label: "Attempts completed",
+            value: progress?.totalAttempts ?? "—"
+              },
+              {
+                label: "Safe response rate",
+                value: progress ? `${progress.safeResponsePercentage}%` : "—"
+              },
+              {
+                label: "Safe responses",
+              value: progress?.safeAnswers ?? "—"
+              }
+            ].map(item => (
+              <div
+                key={item.label}
+                className="rounded border border-white/30 bg-white/10 p-4"
+              >
+                <p className="text-xs text-[var(--cyber-accent)]">{item.label}</p>
+                <p className="mt-2 text-3xl font-bold text-[var(--cyber-accent)]">
+                  {item.value}
+                </p>
+              </div>
+            ))}
           </div>
+
+          {!hasData && (
+            <p className="mt-4 text-sm text-white/70">
+              No completed attempts recorded yet.
+            </p>
+          )}
         </section>
 
-        {loading && (
-          <section className={panel}>
-            Loading your analytics...
-          </section>
-        )}
+        <section className={panel}>
+          <h2 className="text-xl font-bold cyber-section-title">
+            Human-Factor Performance
+          </h2>
+          <p
+            className="mt-1 text-base"
+            style={{
+              color: "#ffffff",
+              fontFamily: '"Exo 2", sans-serif',
+              fontWeight: 500,
+              fontSize: "15px",
+              lineHeight: 1.6,
+              letterSpacing: "0.01em",
+            }}
+          >
+            How often you recognize different influence techniques.
+          </p>
 
-        {error && (
-          <section className={panel} role="alert">
-            <h2 className="text-xl font-bold text-[var(--cyber-accent)]">
-              Analytics unavailable
-            </h2>
-            <p className="mt-2 text-sm">{error}</p>
-            <p className="mt-2 text-sm">
-              Account authentication is still being integrated.
-              We won't display made-up results.
-            </p>
-          </section>
-        )}
+          <div className="mt-4 space-y-3">
+            {factors.length === 0 && (
+              <p className="text-sm text-white/70">
+                Complete training scenarios to see your performance
+                by human factor.
+              </p>
+            )}
 
-       {!loading && (
-          <div className="grid gap-5 lg:grid-cols-3">
-            <div className="space-y-5 lg:col-span-2">
-              <section className={panel}>
-             <h2 className="text-xl font-bold cyber-section-title">
-                  Overall Progress Summary
-                </h2>
-                         <p
-  className="mt-1 text-base"
- style={{
-  color: "#ffffff",
-  fontFamily: '"Exo 2", sans-serif',
-  fontWeight: 500,
-  fontSize: "15px",
-  lineHeight: 1.6,
-  letterSpacing: "0.01em",
-}}
->
-                  Your recorded training performance.
-                </p>
+            {factors.map(factor => {
+              const performance = Math.max(
+                0,
+                Math.min(100, 100 - factor.susceptibilityPercentage)
+              );
 
-                <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                  {[
-                    {
-                      label: "Attempts completed",
-                  value: progress?.totalAttempts ?? "—"
-                    },
-                    {
-                      label: "Safe response rate",
-                      value: progress ? `${progress.safeResponsePercentage}%` : "—"
-                    },
-                    {
-                      label: "Safe responses",
-                    value: progress?.safeAnswers ?? "—"
-                    }
-                  ].map(item => (
+              return (
+                <div
+                  key={factor.humanFactor}
+                  className="rounded border border-white/30 bg-white/10 p-3"
+                >
+                  <div className="mb-2 flex justify-between gap-3 text-sm font-semibold text-[var(--cyber-accent)]">
+                    <span className="font-semibold cyber-section-title">
+                      {formatFactor(factor.humanFactor)}
+                    </span>
+                  </div>
+
+                  <div className="h-2 rounded-full bg-white/20">
                     <div
-                      key={item.label}
-                      className="rounded border border-white/30 bg-white/10 p-4"
-                    >
-                      <p className="text-xs text-[var(--cyber-accent)]">{item.label}</p>
-                      <p className="mt-2 text-3xl font-bold text-[var(--cyber-accent)]">
-                        {item.value}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+                      className="h-full rounded-full bg-[var(--cyber-accent)] cyber-neon-bar"
+                      style={{ width: `${performance}%` }}
+                    />
+                  </div>
 
-                {!hasData && (
-                  <p className="mt-4 text-sm text-white/70">
-                    No completed attempts recorded yet.
+                  <p
+                    className="mt-1 text-base"
+                    style={{
+                      color: "#ffffff",
+                      fontFamily: '"Exo 2", sans-serif',
+                      fontWeight: 500,
+                      fontSize: "15px",
+                      lineHeight: 1.6,
+                      letterSpacing: "0.01em",
+                    }}
+                  >
+                    Based on {factor.totalAttempts} recorded attempts
                   </p>
-                )}
-              </section>
-
-              <section className={panel}>
-                   <h2 className="text-xl font-bold cyber-section-title">
-                  Human-Factor Performance
-                </h2>
-                                        <p
-  className="mt-1 text-base"
- style={{
-  color: "#ffffff",
-  fontFamily: '"Exo 2", sans-serif',
-  fontWeight: 500,
-  fontSize: "15px",
-  lineHeight: 1.6,
-  letterSpacing: "0.01em",
-}}
->
-                  How often you recognize different influence techniques.
-                </p>
-
-                <div className="mt-4 space-y-3">
-                  {factors.length === 0 && (
-                    <p className="text-sm text-white/70">
-                      Complete training scenarios to see your performance
-                      by human factor.
-                    </p>
-                  )}
-
-                  {factors.map(factor => {
-                    const performance = Math.max(
-                      0,
-                      Math.min(100, 100 - factor.susceptibilityPercentage)
-                    );
-
-                    return (
-                      <div
-                        key={factor.humanFactor}
-                        className="rounded border border-white/30 bg-white/10 p-3"
-                      >
-                        <div className="mb-2 flex justify-between gap-3 text-sm font-semibold text-[var(--cyber-accent)]">
-                     <span className="font-semibold cyber-section-title">
-               {formatFactor(factor.humanFactor)}
-                 </span>
-                        </div>
-
-                       <div className="h-2 rounded-full bg-white/20">
-                         <div
-  className="h-full rounded-full bg-[var(--cyber-accent)] cyber-neon-bar"
-  style={{ width: `${performance}%` }}
-/>
-                        </div>
-
-                                               <p
-  className="mt-1 text-base"
- style={{
-  color: "#ffffff",
-  fontFamily: '"Exo 2", sans-serif',
-  fontWeight: 500,
-  fontSize: "15px",
-  lineHeight: 1.6,
-  letterSpacing: "0.01em",
-}}
->
-                          Based on {factor.totalAttempts} recorded attempts
-                        </p>
-                      </div>
-                    );
-                  })}
                 </div>
-              </section>
-            </div>
+              );
+            })}
+          </div>
+        </section>
+      </div>
 
-            <div className="space-y-5">
-              <section className={panel}>
-                <h2 className="text-xl font-bold cyber-section-title">
-                  Scenario Type Performance
-                </h2>
-                                       <p
-  className="mt-1 text-base"
- style={{
-  color: "#ffffff",
-  fontFamily: '"Exo 2", sans-serif',
-  fontWeight: 500,
-  fontSize: "15px",
-  lineHeight: 1.6,
-  letterSpacing: "0.01em",
-}}
->
-                  Performance by scenario type will appear once
-                  that analytics endpoint is connected.
-                </p>
-              </section>
+      <div className="space-y-5">
+        <section className={panel}>
+          <h2 className="text-xl font-bold cyber-section-title">
+            Scenario Type Performance
+          </h2>
+          <p
+            className="mt-1 text-base"
+            style={{
+              color: "#ffffff",
+              fontFamily: '"Exo 2", sans-serif',
+              fontWeight: 500,
+              fontSize: "15px",
+              lineHeight: 1.6,
+              letterSpacing: "0.01em",
+            }}
+          >
+            Performance by scenario type will appear once
+            that analytics endpoint is connected.
+          </p>
+        </section>
 
-              <section className={panel}>
-                <h2 className="text-xl font-bold cyber-section-title">
-                  Recent Scenario Results
-                </h2>
-                                       <p
+<section className={panel}>
+<h2 className="text-xl font-bold cyber-section-title">
+  Recent Scenario Results
+</h2>
+<p
   className="mt-1 text-base"
- style={{
-  color: "#ffffff",
-  fontFamily: '"Exo 2", sans-serif',
-  fontWeight: 500,
-  fontSize: "15px",
-  lineHeight: 1.6,
-  letterSpacing: "0.01em",
-}}
+  style={{
+    color: "#ffffff",
+    fontFamily: '"Exo 2", sans-serif',
+    fontWeight: 500,
+    fontSize: "15px",
+    lineHeight: 1.6,
+    letterSpacing: "0.01em",
+  }}
 >
-                  Your recent training history will appear here
-                  after the history API is implemented.
-                </p>
-              </section>
+  Your recent training history will appear here
+  after the history API is implemented.
+</p>
+</section>
 
           
 <Link

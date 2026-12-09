@@ -1,9 +1,7 @@
 /**
+ * 
  * CyberSense CSRF Service UwU
  *
- * Retrieves a CSRF token from Spring Security.
- * The token will be included in requests that
- * change data, such as registration and login.
  */
 
 interface CsrfTokenResponse {

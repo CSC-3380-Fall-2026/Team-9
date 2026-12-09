@@ -10,8 +10,7 @@ import java.time.Instant;
  * Each attempt records the user, scenario, selected
  * choice, safety result, and submission time.
  *
- * rn the records will support progress tracking
- * and human-factor analytics.
+ * rn the records support tracking progress and human-factor analytics.
  */
 @Entity
 @Table(name = "scenario_attempts")

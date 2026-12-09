@@ -1,25 +1,4 @@
-/**
- * CyberSense Scenario Service
- *
- * Handles communication between the React frontend and
- * the Spring Boot backend.
- *
- * Responsibilities:
- *  Fetch available training scenarios from /api/scenarios.
- *  Translate backend scenario data into the format
- *   expected by the frontend ScenarioPage component.
- *  Convert backend choices into selectable response options.
- *  Format scenario messages and human-factor categories.
- *  Send selected answers to the backend for evaluation.
- *  Return safe/unsafe results and feedback to the frontend.
- *
- * This service separates backend data handling from the UI,
- * allowing the frontend design to remain reusable.
- *
- * Completed responses are not yet saved to user accounts.
- * Persistent progress tracking and analytics will be
- * implemented separately.
- */
+
 
 import { getCsrfToken } from "./csrfService";
 import type { Scenario } from '../types/scenario'
@@ -114,7 +93,6 @@ export function convertBackendScenario(
 }
 
 
-// Gets the requested scenario from the backend and translates it.
 
 export async function getScenarioForTraining(
   scenarioId?: string
@@ -142,9 +120,8 @@ export async function getScenarioForTraining(
   return convertBackendScenario(backendScenario)
 }
 
-/**
- * Result returned by the backend after checking a scenario answer.
- */
+
+ 
 export interface ScenarioSubmissionResult {
   safe: boolean
   feedback: string
@@ -160,7 +137,7 @@ export async function submitScenarioAnswer(
   choiceId: string
 ): Promise<ScenarioSubmissionResult> {
 
-  // Get the security token before submitting an answer.
+
   const csrf = await getCsrfToken();
 
   const response = await fetch(
