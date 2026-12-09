@@ -2,18 +2,18 @@
 import { getCsrfToken } from "./csrfService";
 
 /**
- * Verifies a user's email and password through Spring Security.
- * A successful response creates an authenticated server session.
+ *  kay this mainly verifies a user's email and password through Spring Security.
+ * and then a successful response creates an authenticated server session teehee UwU.
  */
 export async function login(
   email: string,
   password: string
 ): Promise<void> {
 
-  // Get a CSRF token linked to the current browser session.
+ 
   const csrf = await getCsrfToken();
 
-  // Send credentials to Spring Security for verification.
+
   const response = await fetch("/api/auth/login", {
     method: "POST",
     credentials: "same-origin",
@@ -27,7 +27,7 @@ export async function login(
     }).toString(),
   });
 
-  // Incorrect credentials must not grant access.
+
   if (response.status === 401) {
     throw new Error("Incorrect email or password.");
   }
@@ -38,9 +38,9 @@ export async function login(
 }
 
 /**
- * Logs the current user out of CyberSense.
- *
- * Sends a protected request to Spring Security
+ * And then this part logs out whoever the current user is UwU
+ * 
+ *  Also sends a protected request to Spring Security
  * to invalidate the authenticated session.
  */
 export async function logout(): Promise<void> {

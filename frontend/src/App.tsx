@@ -1,24 +1,7 @@
 /**
  * teehee
- * CyberSense Application Routing
- *
- * uhhh manages navigation between the main pages of CyberSense
- * using React Router.
- *
- * Current routes include:
- * - Landing/Login page
- * - Dashboard
- * - Scenario Library
- * - Individual training scenarios
- *
- * TrainingScenario retrieves scenario data from the Spring Boot
- * backend using scenarioService.ts.
- *
- * The component handles loading, errors, and missing scenarios
- * before displaying the reusable ScenarioPage component.
- *
- * Additional pages, authentication, and progress tracking
- * will be integrated as those features are developed.
+ * does the navigations between pages with the react router.
+ * 
  *
  * Pape, 2024-06-05
  * added import for CreateAccount page and route for it
@@ -41,7 +24,7 @@ import ThreadPage from "./pages/ThreadPage";
 
 import type { Scenario } from "./types/scenario";
 
-// Loads a scenario from the Spring Boot backend
+// Loads a scenario from the Spring Boot backend UwU
 function TrainingScenario() {
   const { scenarioId } = useParams<{ scenarioId: string }>();
 

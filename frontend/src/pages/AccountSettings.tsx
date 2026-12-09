@@ -12,11 +12,10 @@ const panel =
   "rounded-[3px] border border-white/80 bg-[rgba(7,26,44,0.75)] p-5 shadow-[0_0_5px_var(--cyber-accent)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_0_20px_3px_var(--cyber-accent),0_0_45px_var(--cyber-accent)]";
 
 /**
- * CyberSense Account & Settings
+ * The accoun settings UwU
  *
- * Displays the authenticated user's account information.
- * Additional account preferences and security features
- * will be added as their backend support becomes available.
+ * kay so this displays the authenticated user's account information.
+ * 
  */
 export default function AccountSettings() {
   const [user, setUser] = useState<AccountUser | null>(null);

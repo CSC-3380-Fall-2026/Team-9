@@ -1,13 +1,8 @@
-
+//protects the site from unwanted visitors teehee:( and checks for the current user 
 import { useEffect, useState } from "react";
 import { Navigate, Outlet } from "react-router-dom";
 
-/**
- * Protects CyberSense pages from unauthenticated visitors.
- *
- * Checks the current login session before allowing
- * access to the Dashboard and other private pages.
- */
+
 export default function ProtectedRoute() {
   const [status, setStatus] = useState<
     "loading" | "authorized" | "unauthorized" | "error"

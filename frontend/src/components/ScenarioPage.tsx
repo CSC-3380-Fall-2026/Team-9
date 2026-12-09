@@ -3,21 +3,8 @@
  * AHHHHHH teaaaaa we moving again
  * CyberSense Scenario Training Page
  *
- * Displays a social engineering scenario loaded from the backend
- * through the application's scenario service.
- *
- * Allows users to:
- * Read the simulated message.
- * Select how they would respond.
- *  Identify the human factors involved.
- *  Submit their answer for backend evaluation.
- * Receive feedback explaining whether their response was safe.
- *
- * This component will handle the training interface and answer feedback teehee
- * Saving completed attempts and calculating analytics are separate
- * features that still need to be implemented.
- * im finna do more but my head ass and knees hurt rn soooo godbless yall
- * also ima expand some of this stuff again cuz we losing the plot
+ * Displays the scenarios, collects the user responses, and then submits the anwsers
+ * 
  */
 
 
@@ -33,9 +20,7 @@ import {
 
 interface ScenarioPageProps {
   scenario: Scenario;
-  /** Called when the user clicks "Back to Scenario Library". Falls back to an <a> href when omitted. */
   onBack?: () => void;
-  /** Active nav item label. Defaults to "Training". */
   activeNav?: string;
 }
 
@@ -107,7 +92,6 @@ async function handleSubmit() {
   setSubmissionError(null);
 
   try {
-    // Let Spring Boot evaluate the selected answer.
     const result = await submitScenarioAnswer(
       scenario.id,
       selectedResponse

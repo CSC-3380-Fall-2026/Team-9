@@ -7,21 +7,6 @@
   font-style: normal;
   font-weight: 700;
 }
-
-@font-face {
-  font-family: "Inter:Regular";
-  src: url("https://static.figma.com/font/Inter_1") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-}
-
-@font-face {
-  font-family: "Inter:Semi Bold";
-  src: url("https://static.figma.com/font/Inter_1") format("woff2");
-  font-style: normal;
-  font-weight: 600;
-}
-
 @layer base {
   * {
     box-sizing: border-box;
@@ -43,46 +28,40 @@
   }
 }
 
-/* CyberSense customizable color themes */
+/* Color themes UwU */
 
 :root {
   --cyber-accent: #00ffc8;
   --cyber-text: #ffffff;
 }
 
-/* Neon pink */
 :root[data-cyber-theme="pink"] {
   --cyber-accent: #ff79cd;
 }
 
-/* Neon purple */
 :root[data-cyber-theme="purple"] {
   --cyber-accent: #c29dff;
 }
 
-/* Neon red */
 :root[data-cyber-theme="red"] {
   --cyber-accent: #ff657a;
 }
 
-/* Neon blue */
 :root[data-cyber-theme="blue"] {
   --cyber-accent: #46baff;
 }
 
-/* Matrix green */
 :root[data-cyber-theme="green"] {
   --cyber-accent: #55ff91;
 }
 
-/* Electric yellow */
 :root[data-cyber-theme="yellow"] {
   --cyber-accent: #ffe66b;
 }
 :root[data-cyber-theme="orange"] {
   --cyber-accent: #ff8c00;
 }
-/* CyberSense neon text glow */
+
 
 .cyber-neon-text {
   color: var(--cyber-accent);
@@ -95,15 +74,7 @@
     0 0 35px var(--cyber-accent);
 }
 
-/* Softer glow for smaller labels */
 
-.cyber-neon-soft {
-  color: var(--cyber-accent);
-
-  text-shadow:
-    0 0 4px var(--cyber-accent),
-    0 0 10px var(--cyber-accent);
-}
 .cyber-main-title {
   font-family: "Bruno Ace SC", "Michroma", sans-serif;
   letter-spacing: 0.03em;
@@ -115,14 +86,14 @@
     0 0 24px var(--cyber-accent),
     0 0 40px color-mix(in srgb, var(--cyber-accent) 70%, white 30%);
 }
-/* Futuristic section headings */
+/*  headings UwU */
 .cyber-section-title {
   font-family: "Orbitron", sans-serif;
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--cyber-accent);
 }
-/* Local cyberpunk display font */
+
 @font-face {
   font-family: "NeonCut";
   src: url("/fonts/neoncut.woff2") format("woff2");
@@ -131,14 +102,12 @@
   font-display: swap;
 }
 
-/* Main neon page titles */
 .cyber-display {
   font-family: "Bruno Ace SC", "Orbitron", sans-serif;
   font-weight: 400;
   letter-spacing: 0.025em;
 }
 
-/* Theme-colored neon progress bars  UwU*/
 
 .cyber-neon-bar {
   background: var(--cyber-accent);
@@ -163,7 +132,7 @@
   letter-spacing: 0.01em;
   color: #ffffff;
 }
-/* Glowing glass panels */
+/*  The GLOW UwU */
 .cyber-panel-glow {
   box-shadow:
     0 0 5px rgba(255, 255, 255, 0.15),
@@ -179,7 +148,6 @@
     0 0 45px rgba(255, 255, 255, 0.15);
 }
 
-/* CyberSense dashboard navigation tiles */
 .cyber-dashboard-tile {
   font-family: "Orbitron", sans-serif;
   color: white;
@@ -214,7 +182,6 @@
     0 0 40px var(--cyber-accent);
 }
 
-/* Soft neon glow for dashboard statistics */
 
 .cyber-stat-glow {
   color: var(--cyber-accent);
@@ -225,7 +192,7 @@
     0 0 12px var(--cyber-accent),
     0 0 20px var(--cyber-accent);
 }
-/* Readable neon text for simulated messages */
+
 .cyber-message-text {
   font-family: "Exo 2", sans-serif;
   font-size: 15px;
@@ -239,7 +206,6 @@
     0 0 8px color-mix(in srgb, var(--cyber-accent) 20%, transparent);
 }
 
-/* Animated neon progress bars */
 @keyframes cyber-bar-fill {
   from {
     transform: scaleX(0);
@@ -256,14 +222,13 @@
     cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Accessibility: respect reduced-motion settings */
 @media (prefers-reduced-motion: reduce) {
   .cyber-neon-bar {
     animation: none;
   }
 }
 
-/* Scenario page entrance */
+/* Scenario page entrance UwU */
 @keyframes cyber-scenario-enter {
   from {
     opacity: 0;
@@ -278,7 +243,6 @@
   }
 }
 
-/* Scenario page exit */
 @keyframes cyber-scenario-exit {
   from {
     opacity: 1;
@@ -306,7 +270,6 @@
   }
 }
 
-/* Scenario Library glass card entrance */
 @keyframes cyber-library-card-enter {
   from {
     opacity: 0;
@@ -330,7 +293,7 @@
     animation: none;
   }
 }
-/* Landing/Login intro animation */
+/* intro....... animation UwU */
 
 @keyframes cyber-title-ignite {
   0% {
@@ -371,7 +334,6 @@
   }
 }
 
-/*Landing login reveal UwU*/
 @keyframes cyber-page-reveal {
   0% {
     opacity: 0;
